@@ -23,26 +23,26 @@ TEST(suite_group_add, Suitegroup)
     Suite *current = suite_group_get(group, 0 );
 
     ASSERT_NOT_NULL(current);
-    ASSERT_TRUE(strcpy(suite_get_name(current), "Math") != 0);
+    EXPECT_TRUE(strcpy(suite_get_name(current), "Math") != 0);
 }
 
 TEST(suite_group_add_null, Suitegroup)
 {
     SuiteGroup *group = suite_group_init();
 
-    ASSERT_FALSE(suite_group_add(group, NULL));
+    EXPECT_FALSE(suite_group_add(group, NULL));
     ASSERT_EQ_INT(suite_group_size(group), 0);
 }
 
 TEST(suite_group_add_to_null_group, Suitegroup)
 {
     SuiteGroup *group = NULL;
-    ASSERT_FALSE(suite_group_add(group, NULL));
+    EXPECT_FALSE(suite_group_add(group, NULL));
 }
 
 TEST(str_eq, String)
 {
-    ASSERT_TRUE(true);
+    EXPECT_TRUE(true);
 }
 
 TEST(subtract, Math)

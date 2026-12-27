@@ -5,6 +5,7 @@
 #include "../include/test_framework/api.h"
 #include "./internal/test_internal.h"
 
+
 /**
  * @brief   build the test.
  *
@@ -13,7 +14,7 @@
  * @param file          the name of the file.
  * @param line          the line number.
  */
-void test_assert_true(int condition, const char *str, const char *file, int line)
+void test_expect_true(int condition, const char *str, const char *file, int line)
 {
     #ifdef Debug
     printf("Running Assertion\n");
@@ -25,6 +26,14 @@ void test_assert_true(int condition, const char *str, const char *file, int line
         printf("\tFile: %s, at line: %d\n\n", file, line);
         set_current_test_status_to(false);
     }
+}
+
+/**
+ * Deprecated function
+ */
+void test_assert_true(int condition, const char *str, const char *file, int line)
+{
+    test_expect_true(condition, str, file, line);
 }
 
 /**
@@ -79,7 +88,7 @@ void test_assert_not_null(void *pointer, const char *str, const char *file, int 
  * @param file          the name of the file.
  * @param line          the line number.
  */
-void test_assert_false(int condition, const char *str, const char *file, int line)
+void test_expect_false(int condition, const char *str, const char *file, int line)
 {
     #ifdef Debug
     printf("Running Assertion\n");
@@ -92,6 +101,15 @@ void test_assert_false(int condition, const char *str, const char *file, int lin
         set_current_test_status_to(false);
     }
 }
+
+/**
+ * Deprecated function
+ */
+void test_assert_false(int condition, const char *str, const char *file, int line)
+{
+    test_expect_false(condition, str, file, line);
+}
+
 
 /**
  * @brief       Build test, assertion an int equation test with the equation and the expected resutls.
@@ -132,7 +150,7 @@ void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *fi
  *
  * @note This function will edit the status of the current_test variable in src/test_internal.c file.
  */
-void test_assert_eq_int32(int32_t val1, const char *val1_str, int32_t val2, const char *file, int line)
+void test_expect_eq_int32(int32_t val1, const char *val1_str, int32_t val2, const char *file, int line)
 {
 #ifdef Debug
     printf("Running Assertion\n");
@@ -160,7 +178,7 @@ void test_assert_eq_int32(int32_t val1, const char *val1_str, int32_t val2, cons
  *
  * @note This function will edit the status of the current_test variable in src/test_internal.c file.
  */
-void test_assert_eq_int64(int64_t val1, const char *val1_str, int64_t val2, const char *file, int line)
+void test_expect_eq_int64(int64_t val1, const char *val1_str, int64_t val2, const char *file, int line)
 {
 #ifdef Debug
     printf("Running Assertion\n");

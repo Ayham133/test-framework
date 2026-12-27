@@ -5,6 +5,24 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/*
+ *  Deprecation Macros
+ */
+#if defined(API_DISABLE_DEPRECATION_WARNINGS)
+#  define API_DEPRECATED(msg)
+// for C23
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L 
+#  define API_DEPRECATED(msg) [[deprecated(msg)]]
+// for GCC compiler
+#elif defined(__GNUC__) || defined(__clang__)
+#  define API_DEPRECATED(msg) __attribute__((deprecated(msg)))
+// for MS compiler
+#elif defined(_MSC_VER)
+#  define API_DEPRECATED(msg) __declspec(deprecated(msg))
+// any other unkown compiler
+#else
+#  define API_DEPRECATED(msg)
+#endif
 
 #define TEST(name, suite)                    \
     void test_##name(void);             \
@@ -23,20 +41,38 @@
 #define REGISTER_TEST(name) \
     register_test(name, #name)
 
+/*
+ *
+ *==================== Booleans Assertions ====================
+ *
+ */
+
+// Deprecated Macro
 #define ASSERT_TRUE(condition)  \
     test_assert_true((condition), #condition, __FILE__, __LINE__)
 
+// Deprecated Macro
 #define ASSERT_FALSE(condition) \
     test_assert_false((condition), #condition, __FILE__, __LINE__)
+
+#define EXPECT_TRUE(condition)  \
+    test_expect_true((condition), #condition, __FILE__, __LINE__)
+
+#define EXPECT_FALSE(condition) \
+    test_expect_false((condition), #condition, __FILE__, __LINE__)
+
 
 /*
  *
  *==================== Pointers Assertions ====================
  *
  */
+
+//TODO: Depreacte this into EXPECT_NULL
 #define ASSERT_NULL(pointer)    \
     test_assert_null((pointer), #pointer, __FILE__, __LINE__)
 
+//TODO: Depreacte this into EXPECT_NOT_NULL
 #define ASSERT_NOT_NULL(pointer)   \
     test_assert_not_null((pointer), #pointer, __FILE__, __LINE__)
 
@@ -45,23 +81,26 @@
  *==================== Integer Assertions ====================
  *
  */
+//TODO: Depreacte this into EXPECT_EQ_INT
 #define ASSERT_EQ_INT(val1, val2)  \
     test_assert_eq_int((val1), #val1, val2, __FILE__, __LINE__)
 
-#define ASSERT_EQ_INT32(val1, val2)  \
-    test_assert_eq_int32((val1), #val1, val2, __FILE__, __LINE__)
+#define EXPECT_EQ_INT32(val1, val2)  \
+    test_expect_eq_int32((val1), #val1, val2, __FILE__, __LINE__)
 
-#define ASSERT_EQ_INT64(val1, val2)  \
-    test_assert_eq_int64((val1), #val1, val2, #val2, __FILE__, __LINE__)
+#define EXPECT_EQ_INT64(val1, val2)  \
+    test_expect_eq_int64((val1), #val1, val2, #val2, __FILE__, __LINE__)
 
 /*
  *
  *==================== String Assertions ====================
  *
  */
+//TODO: Depreacte this into EXPECT_EQ_STR
 #define ASSERT_EQ_STR(condition, expected) \
     test_assert_eq_str((condition), (expected), __FILE__, __LINE__)
 
+//TODO: Depreacte this into EXPECT_NOT_EQ_STR
 #define ASSERT_NOT_EQ_STR(condition, expected) \
     test_assert_not_eq_str((condition), (expected), __FILE__, __LINE__)
 
@@ -98,7 +137,7 @@ extern "C"{
      *
      * @note This function will edit the status of the current_test variable in src/test_internal.c file.
      */
-    void test_assert_eq_int32(int32_t val1, const char *val1_str, int32_t val2, const char *file, int line);
+    void test_expect_eq_int32(int32_t val1, const char *val1_str, int32_t val2, const char *file, int line);
 
     /**
      * @brief       Build test, assertion an int64_t equation test with the equation and the expected resutls.
@@ -111,7 +150,7 @@ extern "C"{
      *
      * @note This function will edit the status of the current_test variable in src/test_internal.c file.
      */
-    void test_assert_eq_int64(int64_t val1, const char *val1_str, int64_t val2, const char *file, int line);
+    void test_expect_eq_int64(int64_t val1, const char *val1_str, int64_t val2, const char *file, int line);
 
     /**
      * @brief    compare condition with expected and report the resutls.
@@ -144,11 +183,17 @@ extern "C"{
     /**
      * @brief   build the test.
      *
-     * @param condition     the condition to be tested.
-     * @param str           a string of the condition, used to print the message of the test itself when reporting.
-     * @param file          the name of the file.
-     * @param line          the line number.
+     * @param condition     The condition to be tested.
+     * @param str           A string of the condition, used to print the message of the test itself when reporting.
+     * @param file          The name of the file.
+     * @param line          The line number.
      */
+    void test_expect_true(int condition, const char *str, const char *file, int line);
+
+    /**
+     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_TRUE() / test_expect_true instead.
+     */
+    API_DEPRECATED("use EXPECT_TRUE() instead of ASSERT_TRUE()")
     void test_assert_true(int condition, const char *str, const char *file, int line);
 
     /**
@@ -159,7 +204,14 @@ extern "C"{
      * @param file          the name of the file.
      * @param line          the line number.
      */
+    void test_expect_false(int condition, const char *str, const char *file, int line);
+
+    /**
+     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_FALSE() instead.
+     */
+    API_DEPRECATED("use EXPECT_FALSE() instead of ASSERT_FALSE()")
     void test_assert_false(int condition, const char *str, const char *file, int line);
+
     /**
      * @brief   build the test. tests the condition if it is equal to the actual.
      *

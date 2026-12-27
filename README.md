@@ -90,17 +90,17 @@ Create a test:
 ```c
 TEST(add, Math)
 {
-    ASSERT_TRUE(2 + 2 == 4);
+    EXPECT_TRUE(2 + 2 == 4);
 }
 ```
 
-Run all registered tests, then end this test session (clear the memory after finishing this test session);
+Run all registered tests, then end the test session (this frees its memory):
 
 ```c
 int main(void)
 {
     run_all_tests();
-    end_test();
+    end_tests();
 }
 ```
 
@@ -119,11 +119,11 @@ Create a test:
 ```c
 TEST(add, Math)
 {
-    ASSERT_TRUE(2 + 2 == 4);
+    EXPECT_TRUE(2 + 2 == 4);
 }
 ```
 
-Disable tests before running the tests
+Disable tests before running them:
 
 ```c
 int main(void)
@@ -150,12 +150,12 @@ Create a test:
 ```c
 TEST(add, Math)
 {
-    ASSERT_TRUE(2 + 2 == 4);
+    EXPECT_TRUE(2 + 2 == 4);
 }
 
 TEST(true, Bool)
 {
-    ASSERT_TRUE(true);
+    EXPECT_TRUE(true);
 }
 
 TEST(null, Pointers)
@@ -164,7 +164,7 @@ TEST(null, Pointers)
 }
 ```
 
-Filter Math, and Bool suite
+Filter the Math and Bool suites:
 
 ```c
 int main(void)
@@ -181,7 +181,7 @@ int main(void)
 }
 ```
 
-Filter one suite
+Filter one suite:
 
 ```c
 int main(void)
@@ -227,14 +227,31 @@ File       : example/simple_test.c:7
 
 Currently implemented:
 
-- `ASSERT_TRUE(expression)`
-- `ASSERT_FALSE(expression)`
+- `EXPECT_TRUE(expression)`
+- `EXPECT_FALSE(expression)`
 - `ASSERT_NULL(expression)`
 - `ASSERT_NOT_NULL(expression)`
 - `ASSERT_EQ()`
 - `ASSERT_EQ_INT()`
+- `EXPECT_EQ_INT32()`
+- `EXPECT_EQ_INT64()`
 - `ASSERT_EQ_STR()`
 - `ASSERT_NOT_EQ_STR()`
+
+---
+
+## Deprecations
+
+The following are deprecated since v0.6.0 and will be removed in v0.7.0:
+
+| Deprecated | Use instead |
+| --- | --- |
+| `ASSERT_TRUE(expression)` | `EXPECT_TRUE(expression)` |
+| `ASSERT_FALSE(expression)` | `EXPECT_FALSE(expression)` |
+| `test_assert_true()` | `test_expect_true()` |
+| `test_assert_false()` | `test_expect_false()` |
+
+The old names still work and behave as before, but supported compilers and editors show a deprecation warning.
 
 ---
 
@@ -293,8 +310,18 @@ The user only interacts with the public API exposed by `test.h`.
 Current version:
 
 ```
-v0.5.0
+v0.6.0
 ```
+
+---
+
+## Changelog
+
+### v0.6.0
+
+- Added `EXPECT_TRUE` and `EXPECT_FALSE`.
+- Added `EXPECT_EQ_INT32` and `EXPECT_EQ_INT64`.
+- Deprecated `ASSERT_TRUE` and `ASSERT_FALSE`.
 
 ---
 

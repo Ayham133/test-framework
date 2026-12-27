@@ -1,16 +1,12 @@
 #include <stdlib.h>
-
 #include "../include/test_framework/api.h"
 
 // Multiable Assertion in a single test,
 // so you could have a daynamic testing enviroment.
 TEST(equals, Math)
 {
-    ASSERT_TRUE(1 == 1);
-    ASSERT_TRUE(1 == 1);
-    ASSERT_FALSE(1 != 1);
-    ASSERT_TRUE(1 == 1);
-    ASSERT_TRUE(1 == 1);
+    EXPECT_TRUE(1 == 1);
+    EXPECT_FALSE(1 != 1);
 }
 
 TEST(null_test, Null)
@@ -47,7 +43,7 @@ TEST(int32_fail, INT32)
     int32_t y = 20;
 
     // This assertion should fail
-    ASSERT_EQ_INT32(x, y);
+    EXPECT_EQ_INT32(x, y);
 }
 
 
