@@ -1,9 +1,10 @@
 #ifndef TEST_INTERNAL_H
 #define TEST_INTERNAL_H
 
+#include <stddef.h>
+
 #include "../../include/test_framework/api.h"
 #include "suite.h"
-#include <stddef.h>
 
 struct Test
 {

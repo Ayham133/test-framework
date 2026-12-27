@@ -6,7 +6,7 @@
  * Date: 08/13/2026
  */
 
-#include "../include/test.h"
+#include "../include/test_framework/api.h"
 #include "internal/suite.h"
 #include <stdlib.h>
 #include <string.h>

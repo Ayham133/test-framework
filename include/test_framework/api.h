@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 
 
 #define TEST(name, suite)                    \
@@ -28,15 +29,36 @@
 #define ASSERT_FALSE(condition) \
     test_assert_false((condition), #condition, __FILE__, __LINE__)
 
+/*
+ *
+ *==================== Pointers Assertions ====================
+ *
+ */
 #define ASSERT_NULL(pointer)    \
     test_assert_null((pointer), #pointer, __FILE__, __LINE__)
 
 #define ASSERT_NOT_NULL(pointer)   \
     test_assert_not_null((pointer), #pointer, __FILE__, __LINE__)
 
-#define ASSERT_EQ_INT(condition, expected)  \
-    test_assert_eq_int((condition), #condition, expected, #expected, __FILE__, __LINE__)
+/*
+ *
+ *==================== Integer Assertions ====================
+ *
+ */
+#define ASSERT_EQ_INT(val1, val2)  \
+    test_assert_eq_int((val1), #val1, val2, __FILE__, __LINE__)
 
+#define ASSERT_EQ_INT32(val1, val2)  \
+    test_assert_eq_int32((val1), #val1, val2, __FILE__, __LINE__)
+
+#define ASSERT_EQ_INT64(val1, val2)  \
+    test_assert_eq_int64((val1), #val1, val2, #val2, __FILE__, __LINE__)
+
+/*
+ *
+ *==================== String Assertions ====================
+ *
+ */
 #define ASSERT_EQ_STR(condition, expected) \
     test_assert_eq_str((condition), (expected), __FILE__, __LINE__)
 
@@ -53,18 +75,43 @@ extern "C"{
     typedef struct SuiteGroup SuiteGroup;
 
     /**
-     * @brief       build test, assertion an int equation test with the equation and the expected resutls.
+     * @brief       Build test, assertion an int equation test with the equation and the expected resutls.
      *
-     * @param condition         the condition to test for.
-     * @param condition_str     the stringfied version of the condition, used for output.
-     * @param actual            the actual expected resutls for the equation.
-     * @param actual_str        the stringfied version of the actual, used for output.
-     * @param file              the name of the file.
-     * @param line              the line number.
+     * @param[in] val1         The condition to test for.
+     * @param[in] val1_str     The stringfied version of the condition, used for output.
+     * @param[in] val2         The actual expected resutls for the equation.
+     * @param[in] file         The name of the file.
+     * @param[in] line         The line number.
      *
-     * @Note: this function will edit the status of the current_test variable in src/test_internal.c file.
+     * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
      */
-    void test_assert_eq_int(int condition, const char *condition_str, int actual, const char *actual_str, const char *file, int line);
+    void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *file, int line);
+
+    /**
+     * @brief       Build test, assertion an int32_t equation test with the equation and the expected resutls.
+     *
+     * @param[in] val1         The condition to test for.
+     * @param[in] val1_str     The stringfied version of the condition, used for output.
+     * @param[in] val2         The actual expected resutls for the equation.
+     * @param[in] file         The name of the file.
+     * @param[in] line         The line number.
+     *
+     * @note This function will edit the status of the current_test variable in src/test_internal.c file.
+     */
+    void test_assert_eq_int32(int32_t val1, const char *val1_str, int32_t val2, const char *file, int line);
+
+    /**
+     * @brief       Build test, assertion an int64_t equation test with the equation and the expected resutls.
+     *
+     * @param[in] val1         The condition to test for.
+     * @param[in] val1_str     The stringfied version of the condition, used for output.
+     * @param[in] val2         The actual expected resutls for the equation.
+     * @param[in] file         The name of the file.
+     * @param[in] line         The line number.
+     *
+     * @note This function will edit the status of the current_test variable in src/test_internal.c file.
+     */
+    void test_assert_eq_int64(int64_t val1, const char *val1_str, int64_t val2, const char *file, int line);
 
     /**
      * @brief    compare condition with expected and report the resutls.

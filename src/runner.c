@@ -1,4 +1,4 @@
-#include "../include/test.h"
+#include "../include/test_framework/api.h"
 #include "internal/registry.h"
 #include "internal/test_internal.h"
 #include "internal/reporter.h"

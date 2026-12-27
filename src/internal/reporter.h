@@ -14,7 +14,6 @@
 // Reset
 #define T_RESET "\033[0m"
 
-#include "../include/test.h"
 
 /**
  * @breif       print the starter message of the tests.

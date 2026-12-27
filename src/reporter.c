@@ -1,8 +1,8 @@
-#include "internal/reporter.h"
-#include "internal/registry.h"
-#include "internal/test_internal.h"
 #include <stdio.h>
 
+#include "internal/registry.h"
+#include "internal/test_internal.h"
+#include "internal/reporter.h"
 
 /**
  * @breif       print the starter message of the tests.

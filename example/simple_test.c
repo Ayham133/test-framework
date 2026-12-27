@@ -1,6 +1,6 @@
-#include "../include/test.h"
 #include <stdlib.h>
 
+#include "../include/test_framework/api.h"
 
 // Multiable Assertion in a single test,
 // so you could have a daynamic testing enviroment.
@@ -41,10 +41,18 @@ TEST(str_cmp_not_same, STR)
     ASSERT_NOT_EQ_STR(str1, str2);
 }
 
+TEST(int32_fail, INT32)
+{
+    int32_t x = 10;
+    int32_t y = 20;
+
+    // This assertion should fail
+    ASSERT_EQ_INT32(x, y);
+}
+
 
 int main(void)
 {
-    filter_suite("STR");
     run_all_tests();
 
     end_tests();

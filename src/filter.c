@@ -15,7 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../include/test.h"
+#include "../include/test_framework/api.h"
 #include "internal/suite.h"
 #include "internal/registry.h"
 #include "internal/reporter.h"
