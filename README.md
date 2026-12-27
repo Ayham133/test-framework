@@ -201,24 +201,25 @@ int main(void)
 =========================================================
 Running Tests
 =========================================================
+[RUN      ]  equals [Math]
+[     PASS]  equals (0.004 ms)
 
-[ RUN    ] Subtraction [Math]
-[ PASSED ] Subtraction (0.01 ms)
+[RUN      ]  eq_int [EQ]
+        Assertion failed
+        Expected the expression "max(2, 1)" to equal:
+                1
+        Actual value of the expression "max(2, 1)":
+                2
+        File: example/simple_test.c, at line: 22
+
+[     FAIL]  eq_int
 
 =========================================================
-Total tests : 1
-Passed      : 1
-Failed      : 0
-Disabled    : 0
+Total tests: 2
+Passed: 1
+Failed: 1
+Disabled: 0
 =========================================================
-```
-
-If an assertion fails:
-
-```text
-Assertion failed
-Expression : 1 == 2
-File       : example/simple_test.c:7
 ```
 
 ---

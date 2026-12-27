@@ -21,7 +21,7 @@ void test_expect_true(int condition, const char *str, const char *file, int line
     #endif
     if(!condition)
     {
-        printf("\tAssertation failed\n");
+        printf("\tAssertion failed\n");
         printf("\tExpretion: %s\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
         set_current_test_status_to(false);
@@ -51,7 +51,7 @@ void test_assert_null(void *pointer, const char *str, const char *file, int line
     #endif
     if(pointer != NULL)
     {
-        printf("\tAssertation failed\n");
+        printf("\tAssertion failed\n");
         printf("\tExpretion: %s is not NULL, Expected to be NULL\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
         set_current_test_status_to(false);
@@ -73,7 +73,7 @@ void test_assert_not_null(void *pointer, const char *str, const char *file, int 
     #endif
     if(pointer == NULL)
     {
-        printf("\tAssertation failed\n");
+        printf("\tAssertion failed\n");
         printf("\tExpretion: %s is NULL, Expected to be Not NULL\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
         set_current_test_status_to(false);
@@ -95,7 +95,7 @@ void test_expect_false(int condition, const char *str, const char *file, int lin
     #endif
     if(condition)
     {
-        printf("\tAssertation failed\n");
+        printf("\tAssertion failed\n");
         printf("\tExpretion: %s is True, Expected to be False.\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
         set_current_test_status_to(false);
@@ -128,10 +128,10 @@ void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *fi
     printf("Running Assertion\n");
 #endif
     if (val1 != val2) {
-        printf("\tAssertation failed\n");
-        printf("\tExpected the expresion \"%s\" to equal:\n", val1_str);
+        printf("\tAssertion failed\n");
+        printf("\tExpected the expression \"%s\" to equal:\n", val1_str);
         printf("\t\t%d\n", val2);
-        printf("\tActual value of the expresion \"%s\":\n", val1_str);
+        printf("\tActual value of the expression \"%s\":\n", val1_str);
         printf("\t\t%d\n", val1);
         printf("\tFile: %s, at line: %d\n\n", file, line);
         set_current_test_status_to(false);
@@ -156,10 +156,10 @@ void test_expect_eq_int32(int32_t val1, const char *val1_str, int32_t val2, cons
     printf("Running Assertion\n");
 #endif
     if (val1 != val2) {
-        printf("\tAssertation failed\n");
-        printf("\tExpected the expresion \"%s\" to equal:\n", val1_str);
+        printf("\tAssertion failed\n");
+        printf("\tExpected the expression \"%s\" to equal:\n", val1_str);
         printf("\t\t%d\n", val2);
-        printf("\tActual value of the expresion \"%s\":\n", val1_str);
+        printf("\tActual value of the expression \"%s\":\n", val1_str);
         printf("\t\t%d\n", val1);
         printf("\tFile: %s, at line: %d\n\n", file, line);
         set_current_test_status_to(false);
@@ -184,10 +184,10 @@ void test_expect_eq_int64(int64_t val1, const char *val1_str, int64_t val2, cons
     printf("Running Assertion\n");
 #endif
     if (val1 != val2) {
-        printf("\tAssertation failed\n");
-        printf("\tExpected the expresion \"%s\" to equal:\n", val1_str);
+        printf("\tAssertion failed\n");
+        printf("\tExpected the expression \"%s\" to equal:\n", val1_str);
         printf("\t\t%ld\n", val2);
-        printf("\tActual value of the expresion \"%s\":\n", val1_str);
+        printf("\tActual value of the expression \"%s\":\n", val1_str);
         printf("\t\t%ld\n", val1);
         printf("\tFile: %s, at line: %d\n\n", file, line);
         set_current_test_status_to(false);
@@ -214,7 +214,7 @@ void test_assert_eq_str(const char *condition, const char *expected, const char 
 
     if(strcmp(condition, expected) != 0)// is the same
     {
-        printf("\tAssertation failed\n");
+        printf("\tAssertion failed\n");
         printf("\t\t%s\n",condition);
         printf("\tExpected:\n");
         printf("\t\t%s\n", expected);
@@ -245,7 +245,7 @@ void test_assert_not_eq_str(const char *condition, const char *expected, const c
 
     if(strcmp(condition, expected) == 0)// isn't the same
     {
-        printf("\tAssertation failed\n");
+        printf("\tAssertion failed\n");
         printf("\t\t%s\n",condition);
         printf("\tExpected:\n");
         printf("\t\t%s\n", expected);
