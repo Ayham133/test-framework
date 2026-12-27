@@ -8,8 +8,8 @@ TEST(suite_group_init_not_null, Suitegroup)
 {
     SuiteGroup *group = suite_group_init();
 
-    ASSERT_EQ_INT(suite_group_size(group), 0);
-    ASSERT_NOT_NULL(group);
+    EXPECT_EQ_INT(suite_group_size(group), 0);
+    EXPECT_NOT_NULL(group);
 }
 
 TEST(suite_group_add, Suitegroup)
@@ -18,11 +18,11 @@ TEST(suite_group_add, Suitegroup)
 
     suite_group_add(group, "Math");
 
-    ASSERT_EQ_INT(suite_group_size(group), 1);
+    EXPECT_EQ_INT(suite_group_size(group), 1);
 
     Suite *current = suite_group_get(group, 0 );
 
-    ASSERT_NOT_NULL(current);
+    EXPECT_NOT_NULL(current);
     EXPECT_TRUE(strcpy(suite_get_name(current), "Math") != 0);
 }
 
@@ -31,7 +31,7 @@ TEST(suite_group_add_null, Suitegroup)
     SuiteGroup *group = suite_group_init();
 
     EXPECT_FALSE(suite_group_add(group, NULL));
-    ASSERT_EQ_INT(suite_group_size(group), 0);
+    EXPECT_EQ_INT(suite_group_size(group), 0);
 }
 
 TEST(suite_group_add_to_null_group, Suitegroup)
@@ -47,7 +47,7 @@ TEST(str_eq, String)
 
 TEST(subtract, Math)
 {
-    ASSERT_EQ_INT(1-1, 0);
+    EXPECT_EQ_INT(1-1, 0);
 }
 
 

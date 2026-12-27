@@ -87,9 +87,12 @@
  *==================== Integer Assertions ====================
  *
  */
-//TODO: Depreacte this into EXPECT_EQ_INT
+// Deprecated Macro
 #define ASSERT_EQ_INT(val1, val2)  \
     test_assert_eq_int((val1), #val1, val2, __FILE__, __LINE__)
+
+#define EXPECT_EQ_INT(val1, val2)  \
+    test_expect_eq_int((val1), #val1, val2, __FILE__, __LINE__)
 
 #define EXPECT_EQ_INT32(val1, val2)  \
     test_expect_eq_int32((val1), #val1, val2, __FILE__, __LINE__)
@@ -102,13 +105,19 @@
  *==================== String Assertions ====================
  *
  */
-//TODO: Depreacte this into EXPECT_EQ_STR
+// Deprecated Macro
 #define ASSERT_EQ_STR(condition, expected) \
     test_assert_eq_str((condition), (expected), __FILE__, __LINE__)
 
-//TODO: Depreacte this into EXPECT_NOT_EQ_STR
+// Deprecated Macro
 #define ASSERT_NOT_EQ_STR(condition, expected) \
     test_assert_not_eq_str((condition), (expected), __FILE__, __LINE__)
+
+#define EXPECT_EQ_STR(condition, expected) \
+    test_expect_eq_str((condition), (expected), __FILE__, __LINE__)
+
+#define EXPECT_NOT_EQ_STR(condition, expected) \
+    test_expect_not_eq_str((condition), (expected), __FILE__, __LINE__)
 
 #ifdef __cplusplus
 extern "C"{
@@ -130,6 +139,12 @@ extern "C"{
      *
      * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
      */
+    void test_expect_eq_int(int val1, const char *val1_str, int val2, const char *file, int line);
+
+    /**
+     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_EQ_INT() / test_expect_eq_int instead.
+     */
+    API_DEPRECATED("use EXPECT_EQ_INT() instead of ASSERT_EQ_INT()")
     void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *file, int line);
 
     /**
@@ -170,6 +185,12 @@ extern "C"{
      * @note    this function will return if the any input are null, or any other errors.
      * @note    this function will edit the status of the current_test variable in src/test_internal.c file.
      */
+    void test_expect_eq_str(const char *condition, const char *expected, const char *file, int line);
+
+    /**
+     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_EQ_STR() / test_expect_eq_str instead.
+     */
+    API_DEPRECATED("use EXPECT_EQ_STR() instead of ASSERT_EQ_STR()")
     void test_assert_eq_str(const char *condition, const char *expected, const char *file, int line);
 
     /**
@@ -184,6 +205,12 @@ extern "C"{
      * @note    this function will return if the any input are null, or any other errors.
      * @note    this function will edit the status of the current_test variable in src/test_internal.c file.
      */
+    void test_expect_not_eq_str(const char *condition, const char *expected, const char *file, int line);
+
+    /**
+     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_NOT_EQ_STR() / test_expect_not_eq_str instead.
+     */
+    API_DEPRECATED("use EXPECT_NOT_EQ_STR() instead of ASSERT_NOT_EQ_STR()")
     void test_assert_not_eq_str(const char *condition, const char *expected, const char *file, int line);
 
     /**

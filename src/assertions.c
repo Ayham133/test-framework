@@ -131,7 +131,7 @@ void test_assert_false(int condition, const char *str, const char *file, int lin
  *
  * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
  */
-void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *file, int line)
+void test_expect_eq_int(int val1, const char *val1_str, int val2, const char *file, int line)
 {
 #ifdef Debug
     printf("Running Assertion\n");
@@ -146,6 +146,11 @@ void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *fi
         set_current_test_status_to(false);
     }
 
+}
+
+void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *file, int line)
+{
+    test_expect_eq_int(val1, val1_str, val2, file, line);
 }
 
 /**
@@ -215,7 +220,7 @@ void test_expect_eq_int64(int64_t val1, const char *val1_str, int64_t val2, cons
  * @note    This function will return on null pointers.
  * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
  */
-void test_assert_eq_str(const char *condition, const char *expected, const char *file, int line)
+void test_expect_eq_str(const char *condition, const char *expected, const char *file, int line)
 {
     #ifdef Debug
     printf("Running Assertion\n");
@@ -234,6 +239,11 @@ void test_assert_eq_str(const char *condition, const char *expected, const char 
 
 }
 
+void test_assert_eq_str(const char *condition, const char *expected, const char *file, int line)
+{
+    test_expect_eq_str(condition, expected, file, line);
+}
+
 /**
  * @brief    compare condition with expected and report the resutls.
  *
@@ -246,7 +256,7 @@ void test_assert_eq_str(const char *condition, const char *expected, const char 
  * @note    this function will return if the any input are null, or any other errors.
  * @note    this function will edit the status of the current_test variable in src/test_internal.c file.
  */
-void test_assert_not_eq_str(const char *condition, const char *expected, const char *file, int line)
+void test_expect_not_eq_str(const char *condition, const char *expected, const char *file, int line)
 {
 #ifdef Debug
     printf("Running Assertion\n");
@@ -263,4 +273,9 @@ void test_assert_not_eq_str(const char *condition, const char *expected, const c
 
     }
 
+}
+
+void test_assert_not_eq_str(const char *condition, const char *expected, const char *file, int line)
+{
+    test_expect_not_eq_str(condition, expected, file, line);
 }

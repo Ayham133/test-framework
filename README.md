@@ -18,7 +18,7 @@ The goal of this project is to provide a simple, easy-to-use testing framework w
 - Suite filtering
 - Shared library support
 - Memory Management
-- Clean public API (`test.h`)
+- Clean public API
 
 ---
 
@@ -232,10 +232,11 @@ Currently implemented:
 - `EXPECT_FALSE(expression)`
 - `EXPECT_NULL(expression)`
 - `EXPECT_NOT_NULL(expression)`
-- `EXPECT_EQ_INT32()`
-- `EXPECT_EQ_INT64()`
-- `ASSERT_EQ_STR()`
-- `ASSERT_NOT_EQ_STR()`
+- `EXPECT_EQ_INT(expression)`
+- `EXPECT_EQ_INT32(expression)`
+- `EXPECT_EQ_INT64(expression)`
+- `EXPECT_EQ_STR(expression)`
+- `EXPECT_NOT_EQ_STR(expression)`
 
 ---
 
@@ -249,21 +250,37 @@ The following are deprecated since v0.6.0 and will be removed in v0.7.0:
 | `ASSERT_FALSE(expression)` | `EXPECT_FALSE(expression)` |
 | `ASSERT_NULL(expression)` | `EXPECT_NULL(expression)` |
 | `ASSERT_NOT_NULL(expression)` | `EXPECT_NOT_NULL(expression)` |
+| `ASSERT_EQ_INT(a, b)` | `EXPECT_EQ_INT(a, b)` |
+| `ASSERT_EQ_STR(a, b)` | `EXPECT_EQ_STR(a, b)` |
+| `ASSERT_NOT_EQ_STR(a, b)` | `EXPECT_NOT_EQ_STR(a, b)` |
 | `test_assert_true()` | `test_expect_true()` |
 | `test_assert_false()` | `test_expect_false()` |
+| `test_assert_eq_str()` | `test_expect_eq_str()` |
+| `test_assert_not_eq_str()` | `test_expect_not_eq_str()` |
 | `test_assert_null()` | `test_expect_null()` |
 | `test_assert_not_null()` | `test_expect_not_null()` |
+| `test_assert_eq_int()` | `test_expect_eq_int()` |
 
 The old names still work and behave as before, but supported compilers and editors show a deprecation warning.
 
+To disable deprecation warnings, define the following macro **before** including the header file:
+
+```c
+
+#define API_DISABLE_DEPRECATION_WARNINGS // <--- Will disable any deprecation.
+
+#include <test.h> // <--- Including the test.h library
+
+```
+
 ---
 
-## Function in the public API `test.h`
+## Function in the public API
 
 Currently implemented:
 
 - `void register_test(const char *name, const char *suit, void(*function)(void));`
-- `void disable(const char *name);` 
+- `void disable(const char *name);`
 - `void enable(const char *name);`
 - `SuiteGroup *suite_group_init();`
 - `void filter_suite(const char *suite);`
@@ -324,9 +341,12 @@ v0.6.0
 
 - Added `EXPECT_TRUE` and `EXPECT_FALSE`.
 - Added `EXPECT_NULL` and `EXPECT_NOT_NULL`.
-- Added `EXPECT_EQ_INT32` and `EXPECT_EQ_INT64`.
+- Added `EXPECT_EQ_INT32`, `EXPECT_EQ_INT64`, and `EXPECT_EQ_INT`.
+- Added `EXPECT_EQ_STR` and `EXPECT_NOT_EQ_STR`.
 - Deprecated `ASSERT_TRUE` and `ASSERT_FALSE`.
 - Deprecated `ASSERT_NULL` and `ASSERT_NOT_NULL`.
+- Deprecated `ASSERT_EQ_STR` and `ASSERT_NOT_EQ_STR`.
+- Deprecated `ASSERT_EQ_INT`
 
 ---
 
