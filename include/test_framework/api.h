@@ -68,13 +68,19 @@
  *
  */
 
-//TODO: Depreacte this into EXPECT_NULL
+// Deprecated Macro
 #define ASSERT_NULL(pointer)    \
     test_assert_null((pointer), #pointer, __FILE__, __LINE__)
 
-//TODO: Depreacte this into EXPECT_NOT_NULL
+// Deprecated Macro
 #define ASSERT_NOT_NULL(pointer)   \
     test_assert_not_null((pointer), #pointer, __FILE__, __LINE__)
+
+#define EXPECT_NULL(pointer) \
+    test_expect_null((pointer), #pointer, __FILE__, __LINE__)
+
+#define EXPECT_NOT_NULL(pointer) \
+    test_expect_not_null((pointer), #pointer, __FILE__, __LINE__)
 
 /*
  *
@@ -231,6 +237,12 @@ extern "C"{
      * @param file          the name of the file.
      * @param line          the line number.
      */
+    void test_expect_null(void *pointer, const char *str, const char *file, int line);
+
+    /**
+     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_NULL() / test_expect_null instead.
+     */
+    API_DEPRECATED("use EXPECT_NULL() instead of ASSERT_NULL()")
     void test_assert_null(void *pointer, const char *str, const char *file, int line);
 
     /**
@@ -241,6 +253,12 @@ extern "C"{
      * @param file          the name of the file.
      * @param line          the line number.
      */
+    void test_expect_not_null(void *pointer, const char *str, const char *file, int line);
+
+    /**
+     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_NOT_NULL() / test_expect_not_null instead.
+     */
+    API_DEPRECATED("use EXPECT_NOT_NULL() instead of ASSERT_NOT_NULL()")
     void test_assert_not_null(void *pointer, const char *str, const char *file, int line);
 
     /**

@@ -44,7 +44,7 @@ void test_assert_true(int condition, const char *str, const char *file, int line
  * @param file          the name of the file.
  * @param line          the line number.
  */
-void test_assert_null(void *pointer, const char *str, const char *file, int line)
+void test_expect_null(void *pointer, const char *str, const char *file, int line)
 {
     #ifdef Debug
     printf("Running Assertion\n");
@@ -58,6 +58,11 @@ void test_assert_null(void *pointer, const char *str, const char *file, int line
     }
 }
 
+void test_assert_null(void *pointer, const char *str, const char *file, int line)
+{
+    test_expect_null(pointer, str, file, line);
+}
+
 /**
  * @brief   assert the test and check if the pointer is NOT null or not.
  *
@@ -66,7 +71,7 @@ void test_assert_null(void *pointer, const char *str, const char *file, int line
  * @param file          the name of the file.
  * @param line          the line number.
  */
-void test_assert_not_null(void *pointer, const char *str, const char *file, int line)
+void test_expect_not_null(void *pointer, const char *str, const char *file, int line)
 {
     #ifdef Debug
     printf("Running Assertion\n");
@@ -80,6 +85,10 @@ void test_assert_not_null(void *pointer, const char *str, const char *file, int 
     }
 }
 
+void test_assert_not_null(void *pointer, const char *str, const char *file, int line)
+{
+    test_expect_not_null(pointer, str, file, line);
+}
 /**
  * @brief   build the test.
  *

@@ -160,7 +160,7 @@ TEST(true, Bool)
 
 TEST(null, Pointers)
 {
-    ASSERT_NULL(NULL);
+    EXPECT_NULL(NULL);
 }
 ```
 
@@ -230,10 +230,8 @@ Currently implemented:
 
 - `EXPECT_TRUE(expression)`
 - `EXPECT_FALSE(expression)`
-- `ASSERT_NULL(expression)`
-- `ASSERT_NOT_NULL(expression)`
-- `ASSERT_EQ()`
-- `ASSERT_EQ_INT()`
+- `EXPECT_NULL(expression)`
+- `EXPECT_NOT_NULL(expression)`
 - `EXPECT_EQ_INT32()`
 - `EXPECT_EQ_INT64()`
 - `ASSERT_EQ_STR()`
@@ -249,8 +247,12 @@ The following are deprecated since v0.6.0 and will be removed in v0.7.0:
 | --- | --- |
 | `ASSERT_TRUE(expression)` | `EXPECT_TRUE(expression)` |
 | `ASSERT_FALSE(expression)` | `EXPECT_FALSE(expression)` |
+| `ASSERT_NULL(expression)` | `EXPECT_NULL(expression)` |
+| `ASSERT_NOT_NULL(expression)` | `EXPECT_NOT_NULL(expression)` |
 | `test_assert_true()` | `test_expect_true()` |
 | `test_assert_false()` | `test_expect_false()` |
+| `test_assert_null()` | `test_expect_null()` |
+| `test_assert_not_null()` | `test_expect_not_null()` |
 
 The old names still work and behave as before, but supported compilers and editors show a deprecation warning.
 
@@ -321,8 +323,10 @@ v0.6.0
 ### v0.6.0
 
 - Added `EXPECT_TRUE` and `EXPECT_FALSE`.
+- Added `EXPECT_NULL` and `EXPECT_NOT_NULL`.
 - Added `EXPECT_EQ_INT32` and `EXPECT_EQ_INT64`.
 - Deprecated `ASSERT_TRUE` and `ASSERT_FALSE`.
+- Deprecated `ASSERT_NULL` and `ASSERT_NOT_NULL`.
 
 ---
 
