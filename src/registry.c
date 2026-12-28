@@ -164,8 +164,8 @@ static bool registry_init(void)
 
     Registry.tests = malloc(sizeof(Test) * Registry.capacity);
 
-
-    if (!registry_is_initialized())
+    // Registry.tests allocation failed
+    if (Registry.tests == NULL)
     {
         return false;
     }
@@ -318,6 +318,11 @@ bool registry_contains_suite_group(SuiteGroup *group)
     bool found = false;
     Test *current;
     Suite *suite = malloc(sizeof(Suite *));
+
+    // suite allocation failed
+    if(suite == NULL)
+        return false;
+
     for (int j = 0; j < suite_group_size(group); j++) {
         
         Suite *suite = suite_group_get(group, j);

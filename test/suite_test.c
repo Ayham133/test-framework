@@ -57,7 +57,7 @@ int main(void)
     suite_group_add(group, "Suitegroup");
     suite_group_add(group, "Math");
 
-    filter_suite_group(group);
+    // filter_suite_group(group);
     run_all_tests();
     end_tests();
     return EXIT_SUCCESS;
