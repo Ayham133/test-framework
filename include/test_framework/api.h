@@ -98,7 +98,16 @@
     test_expect_eq_int32((val1), #val1, val2, __FILE__, __LINE__)
 
 #define EXPECT_EQ_INT64(val1, val2)  \
-    test_expect_eq_int64((val1), #val1, val2, #val2, __FILE__, __LINE__)
+    test_expect_eq_int64((val1), #val1, val2, __FILE__, __LINE__)
+
+#define EXPECT_NE_INT(val1, val2)   \
+    test_expect_ne_int((val1), #val1, val2, __FILE__, __LINE__)
+
+#define EXPECT_NE_INT32(val1, val2)   \
+    test_expect_ne_int32((val1), #val1, val2, __FILE__, __LINE__)
+
+#define EXPECT_NE_INT64(val1, val2)   \
+    test_expect_ne_int64((val1), #val1, val2, __FILE__, __LINE__)
 
 /*
  *
@@ -146,6 +155,48 @@ extern "C"{
      */
     API_DEPRECATED("use EXPECT_EQ_INT() instead of ASSERT_EQ_INT()")
     void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *file, int line);
+
+    /**
+     * @brief       Build test, Expect val1 and val2 to be equal.
+     *
+     * @param[in] val1         The condition to test for.
+     * @param[in] val1_str     The stringfied version of the condition, used for output.
+     * @param[in] val2         The actual expected resutls for the equation.
+     * @param[in] file         The name of the file.
+     * @param[in] line         The line number.
+     *
+     * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
+     * @note    This function will return if the val1_str or file are null.
+     */
+    void test_expect_ne_int(int val1, const char *val1_str, int val2, const char *file, int line);
+
+    /**
+     * @brief       Build test, Expect val1 and val2 to be equal.
+     *
+     * @param[in] val1         The condition to test for.
+     * @param[in] val1_str     The stringfied version of the condition, used for output.
+     * @param[in] val2         The actual expected resutls for the equation.
+     * @param[in] file         The name of the file.
+     * @param[in] line         The line number.
+     *
+     * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
+     * @note    This function will return if the val1_str or file are null.
+     */
+    void test_expect_ne_int32(int32_t val1, const char *val1_str, int32_t val2, const char *file, int line);
+
+    /**
+     * @brief       Build test, Expect val1 and val2 to be equal.
+     *
+     * @param[in] val1         The condition to test for.
+     * @param[in] val1_str     The stringfied version of the condition, used for output.
+     * @param[in] val2         The actual expected resutls for the equation.
+     * @param[in] file         The name of the file.
+     * @param[in] line         The line number.
+     *
+     * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
+     * @note    This function will return if the val1_str or file are null.
+     */
+    void test_expect_ne_int64(int64_t val1, const char *val1_str, int64_t val2, const char *file, int line);
 
     /**
      * @brief       Build test, assertion an int32_t equation test with the equation and the expected resutls.

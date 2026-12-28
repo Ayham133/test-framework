@@ -19,6 +19,7 @@ int max(int a, int b){return (a > b)?a:b;}
 TEST(eq_int, EQ)
 {
     EXPECT_EQ_INT(max(2, 1), 1);
+    EXPECT_NE_INT(max(2, 1), 1);
 }
 
 TEST(str_cmp_same, STR)
@@ -44,6 +45,8 @@ TEST(int32_fail, INT32)
 
     // This assertion should fail
     EXPECT_EQ_INT32(x, y);
+
+    EXPECT_NE_INT32(x, x);
 }
 
 

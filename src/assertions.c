@@ -1,4 +1,5 @@
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -151,6 +152,97 @@ void test_expect_eq_int(int val1, const char *val1_str, int val2, const char *fi
 void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *file, int line)
 {
     test_expect_eq_int(val1, val1_str, val2, file, line);
+}
+
+/**
+ * @brief       Build test, Expect val1 and val2 to be equal.
+ *
+ * @param[in] val1         The condition to test for.
+ * @param[in] val1_str     The stringfied version of the condition, used for output.
+ * @param[in] val2         The actual expected resutls for the equation.
+ * @param[in] file         The name of the file.
+ * @param[in] line         The line number.
+ *
+ * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
+ * @note    This function will return if the val1_str or file are null.
+ */
+void test_expect_ne_int(int val1, const char *val1_str, int val2, const char *file, int line)
+{
+    if(val1_str == NULL || file == NULL)
+        return;
+
+    // Expression is as expected. The test passed
+    if(val1 != val2)
+        return;
+
+    printf("\tAssertion failed\n");
+    printf("\tExpected the expression \"%s\" to not equal:\n", val1_str);
+    printf("\t\t%d\n", val2);
+    printf("\tActual value of the expression \"%s\":\n", val1_str);
+    printf("\t\t%d\n", val1);
+    printf("\tFile: %s, at line: %d\n\n", file, line);
+    set_current_test_status_to(false);
+}
+
+/**
+ * @brief       Build test, Expect val1 and val2 to be equal.
+ *
+ * @param[in] val1         The condition to test for.
+ * @param[in] val1_str     The stringfied version of the condition, used for output.
+ * @param[in] val2         The actual expected resutls for the equation.
+ * @param[in] file         The name of the file.
+ * @param[in] line         The line number.
+ *
+ * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
+ * @note    This function will return if the val1_str or file are null.
+ */
+void test_expect_ne_int32(int32_t val1, const char *val1_str, int32_t val2, const char *file, int line)
+{
+    if(val1_str == NULL || file == NULL)
+        return;
+
+    // Expression is as expected. The test passed
+    if(val1 != val2)
+        return;
+
+    printf("\tAssertion failed\n");
+    printf("\tExpected the expression \"%s\" to not equal:\n", val1_str);
+    printf("\t\t%d\n", val2);
+    printf("\tActual value of the expression \"%s\":\n", val1_str);
+    printf("\t\t%d\n", val1);
+    printf("\tFile: %s, at line: %d\n\n", file, line);
+    set_current_test_status_to(false);
+}
+
+
+/**
+ * @brief       Build test, Expect val1 and val2 to be equal.
+ *
+ * @param[in] val1         The condition to test for.
+ * @param[in] val1_str     The stringfied version of the condition, used for output.
+ * @param[in] val2         The actual expected resutls for the equation.
+ * @param[in] file         The name of the file.
+ * @param[in] line         The line number.
+ *
+ * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
+ * @note    This function will return if the val1_str or file are null.
+ */
+void test_expect_ne_int64(int64_t val1, const char *val1_str, int64_t val2, const char *file, int line)
+{
+    if(val1_str == NULL || file == NULL)
+        return;
+
+    // Expression is as expected. The test passed
+    if(val1 != val2)
+        return;
+
+    printf("\tAssertion failed\n");
+    printf("\tExpected the expression \"%s\" to not equal:\n", val1_str);
+    printf("\t\t%ld\n", val2);
+    printf("\tActual value of the expression \"%s\":\n", val1_str);
+    printf("\t\t%ld\n", val1);
+    printf("\tFile: %s, at line: %d\n\n", file, line);
+    set_current_test_status_to(false);
 }
 
 /**
