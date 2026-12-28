@@ -230,13 +230,16 @@ Currently implemented:
 
 - `EXPECT_TRUE(expression)`
 - `EXPECT_FALSE(expression)`
-- `EXPECT_NULL(expression)`
-- `EXPECT_NOT_NULL(expression)`
-- `EXPECT_EQ_INT(expression)`
-- `EXPECT_EQ_INT32(expression)`
-- `EXPECT_EQ_INT64(expression)`
-- `EXPECT_EQ_STR(expression)`
-- `EXPECT_NOT_EQ_STR(expression)`
+- `EXPECT_NULL(pointer)`
+- `EXPECT_NOT_NULL(pointer)`
+- `EXPECT_EQ_INT(val1, val2)`
+- `EXPECT_EQ_INT32(val1, val2)`
+- `EXPECT_EQ_INT64(val1, val2)`
+- `EXPECT_NE_INT(val1, val2)`
+- `EXPECT_NE_INT32(val1, val2)`
+- `EXPECT_NE_INT64(val1, val2)`
+- `EXPECT_EQ_STR(str1, str2)`
+- `EXPECT_NE_STR(str1, str2)`
 
 ---
 
@@ -252,7 +255,7 @@ The following are deprecated since v0.6.0 and will be removed in v0.7.0:
 | `ASSERT_NOT_NULL(expression)` | `EXPECT_NOT_NULL(expression)` |
 | `ASSERT_EQ_INT(a, b)` | `EXPECT_EQ_INT(a, b)` |
 | `ASSERT_EQ_STR(a, b)` | `EXPECT_EQ_STR(a, b)` |
-| `ASSERT_NOT_EQ_STR(a, b)` | `EXPECT_NOT_EQ_STR(a, b)` |
+| `ASSERT_NOT_EQ_STR(a, b)` | `EXPECT_NE_STR(a, b)` |
 | `test_assert_true()` | `test_expect_true()` |
 | `test_assert_false()` | `test_expect_false()` |
 | `test_assert_eq_str()` | `test_expect_eq_str()` |
@@ -342,7 +345,8 @@ v0.6.0
 - Added `EXPECT_TRUE` and `EXPECT_FALSE`.
 - Added `EXPECT_NULL` and `EXPECT_NOT_NULL`.
 - Added `EXPECT_EQ_INT32`, `EXPECT_EQ_INT64`, and `EXPECT_EQ_INT`.
-- Added `EXPECT_EQ_STR` and `EXPECT_NOT_EQ_STR`.
+- Added `EXPECT_NE_INT32`, `EXPECT_NE_INT64`, and `EXPECT_NE_INT`.
+- Added `EXPECT_EQ_STR` and `EXPECT_NE_STR`.
 - Deprecated `ASSERT_TRUE` and `ASSERT_FALSE`.
 - Deprecated `ASSERT_NULL` and `ASSERT_NOT_NULL`.
 - Deprecated `ASSERT_EQ_STR` and `ASSERT_NOT_EQ_STR`.

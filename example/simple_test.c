@@ -35,7 +35,7 @@ TEST(str_cmp_not_same, STR)
     const char *str1 = "NOt HI";
     const char *str2 = "HI";
 
-    EXPECT_NOT_EQ_STR(str1, str2);
+    EXPECT_NE_STR(str1, str2);
 }
 
 TEST(int32_fail, INT32)

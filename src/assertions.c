@@ -348,7 +348,7 @@ void test_assert_eq_str(const char *condition, const char *expected, const char 
  * @note    this function will return if the any input are null, or any other errors.
  * @note    this function will edit the status of the current_test variable in src/test_internal.c file.
  */
-void test_expect_not_eq_str(const char *condition, const char *expected, const char *file, int line)
+void test_expect_ne_str(const char *condition, const char *expected, const char *file, int line)
 {
 #ifdef Debug
     printf("Running Assertion\n");
@@ -369,5 +369,5 @@ void test_expect_not_eq_str(const char *condition, const char *expected, const c
 
 void test_assert_not_eq_str(const char *condition, const char *expected, const char *file, int line)
 {
-    test_expect_not_eq_str(condition, expected, file, line);
+    test_expect_ne_str(condition, expected, file, line);
 }

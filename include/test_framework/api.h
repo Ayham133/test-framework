@@ -125,8 +125,8 @@
 #define EXPECT_EQ_STR(condition, expected) \
     test_expect_eq_str((condition), (expected), __FILE__, __LINE__)
 
-#define EXPECT_NOT_EQ_STR(condition, expected) \
-    test_expect_not_eq_str((condition), (expected), __FILE__, __LINE__)
+#define EXPECT_NE_STR(condition, expected) \
+    test_expect_ne_str((condition), (expected), __FILE__, __LINE__)
 
 #ifdef __cplusplus
 extern "C"{
@@ -256,12 +256,12 @@ extern "C"{
      * @note    this function will return if the any input are null, or any other errors.
      * @note    this function will edit the status of the current_test variable in src/test_internal.c file.
      */
-    void test_expect_not_eq_str(const char *condition, const char *expected, const char *file, int line);
+    void test_expect_ne_str(const char *condition, const char *expected, const char *file, int line);
 
     /**
-     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_NOT_EQ_STR() / test_expect_not_eq_str instead.
+     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_NE_STR() / test_expect_ne_str instead.
      */
-    API_DEPRECATED("use EXPECT_NOT_EQ_STR() instead of ASSERT_NOT_EQ_STR()")
+    API_DEPRECATED("use EXPECT_NOT_EQ_STR() instead of ASSERT_NE_STR()")
     void test_assert_not_eq_str(const char *condition, const char *expected, const char *file, int line);
 
     /**
