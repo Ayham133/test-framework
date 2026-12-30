@@ -4,8 +4,7 @@
 #include <string.h>
 
 #include "../include/test_framework/api.h"
-#include "./internal/test_internal.h"
-#include "internal/reporter.h"
+#include "internal/status.h"
 
 
 /**
@@ -26,8 +25,7 @@ void test_expect_true(int condition, const char *str, const char *file, int line
         printf("\tAssertion failed\n");
         printf("\tExpretion: %s\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        // set_current_test_status_to(false);
-        reporter_set_last_test(false);
+        status_mark_failed();
     }
 }
 
@@ -57,7 +55,7 @@ void test_expect_null(void *pointer, const char *str, const char *file, int line
         printf("\tAssertion failed\n");
         printf("\tExpretion: %s is not NULL, Expected to be NULL\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        status_mark_failed();
     }
 }
 
@@ -84,7 +82,7 @@ void test_expect_not_null(void *pointer, const char *str, const char *file, int 
         printf("\tAssertion failed\n");
         printf("\tExpretion: %s is NULL, Expected to be Not NULL\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        status_mark_failed();
     }
 }
 
@@ -110,7 +108,7 @@ void test_expect_false(int condition, const char *str, const char *file, int lin
         printf("\tAssertion failed\n");
         printf("\tExpretion: %s is True, Expected to be False.\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        status_mark_failed();
     }
 }
 
@@ -146,7 +144,7 @@ void test_expect_eq_int(int val1, const char *val1_str, int val2, const char *fi
         printf("\tActual value of the expression \"%s\":\n", val1_str);
         printf("\t\t%d\n", val1);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        status_mark_failed();
     }
 
 }
@@ -183,7 +181,7 @@ void test_expect_ne_int(int val1, const char *val1_str, int val2, const char *fi
     printf("\tActual value of the expression \"%s\":\n", val1_str);
     printf("\t\t%d\n", val1);
     printf("\tFile: %s, at line: %d\n\n", file, line);
-    set_current_test_status_to(false);
+    status_mark_failed();
 }
 
 /**
@@ -213,7 +211,7 @@ void test_expect_ne_int32(int32_t val1, const char *val1_str, int32_t val2, cons
     printf("\tActual value of the expression \"%s\":\n", val1_str);
     printf("\t\t%d\n", val1);
     printf("\tFile: %s, at line: %d\n\n", file, line);
-    set_current_test_status_to(false);
+    status_mark_failed();
 }
 
 
@@ -244,7 +242,7 @@ void test_expect_ne_int64(int64_t val1, const char *val1_str, int64_t val2, cons
     printf("\tActual value of the expression \"%s\":\n", val1_str);
     printf("\t\t%ld\n", val1);
     printf("\tFile: %s, at line: %d\n\n", file, line);
-    set_current_test_status_to(false);
+    status_mark_failed();
 }
 
 /**
@@ -270,7 +268,7 @@ void test_expect_eq_int32(int32_t val1, const char *val1_str, int32_t val2, cons
         printf("\tActual value of the expression \"%s\":\n", val1_str);
         printf("\t\t%d\n", val1);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        status_mark_failed();
 
     }
 }
@@ -298,7 +296,7 @@ void test_expect_eq_int64(int64_t val1, const char *val1_str, int64_t val2, cons
         printf("\tActual value of the expression \"%s\":\n", val1_str);
         printf("\t\t%ld\n", val1);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        status_mark_failed();
     }
 }
 
@@ -327,7 +325,7 @@ void test_expect_eq_str(const char *condition, const char *expected, const char 
         printf("\tExpected:\n");
         printf("\t\t%s\n", expected);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        status_mark_failed();
 
     }
 
@@ -363,7 +361,7 @@ void test_expect_ne_str(const char *condition, const char *expected, const char 
         printf("\tExpected:\n");
         printf("\t\t%s\n", expected);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        status_mark_failed();
 
     }
 

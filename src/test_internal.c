@@ -147,8 +147,8 @@ void end_tests(void)
 {
     registry_destroy();
 
-    current_test->function = NULL;
-    current_test->suite = NULL;
-    free(current_test->name);
-    current_test = NULL;
+    // current_test->function = NULL;
+    // current_test->suite = NULL;
+    // free(current_test->name);
+    // current_test = NULL;
 }

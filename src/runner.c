@@ -3,8 +3,8 @@
 
 #include "../include/test_framework/api.h"
 #include "internal/registry.h"
-#include "internal/test_internal.h"
 #include "internal/reporter.h"
+#include "internal/status.h"
 #include "internal/timer.h"
 
 
@@ -20,6 +20,7 @@ bool run_all_tests(void)
         return false;
 
     reporter_begin_test();
+    status_reset();
 
     // idk if we can get away with un-intialized pointer so just to be safe.
     Test *current = malloc(sizeof(Test));
@@ -35,19 +36,21 @@ bool run_all_tests(void)
         if(!registry_get(i, current))
             continue;
 
-        set_current_test_to(current);
-        reporter_set_last_test(true);
+        status_begin_test();
+        // set_current_test_to(current);
+        // reporter_set_last_test(true);
 
         // skip the test if the current test is disabled
         if(current->disabled)
         {
-            registry_inc_disabled_tests();
+            // registry_inc_disabled_tests();
             // update_current_test_and_report_status(); <-- the above line is literally the same as the content of this function.
+            status_add_disabled();
             continue;
         }
 
        
-        reporter_test_run();
+        // reporter_test_run();
 
         timer_start();
         // run all the assertion, if any of the assertion failed it will update the last_test_passed in the reporter.
@@ -56,17 +59,16 @@ bool run_all_tests(void)
         current->time = timer_end();
         // all assertion has been ran
         
-        current->passed = reporter_get_last_test_status();
+        current->passed = status_get()->last_test_passed;
         if(current->passed)
         {
-            reporter_test_succeeded();
-            registry_inc_passed_tests();
+            // reporter_test_succeeded();
+            status_get()->passed_count += 1;
         }
         else {
-            reporter_test_failed();
-            registry_inc_failed_tests();
+            // reporter_test_failed();
+            status_get()->failed_count += 1;
         }
-        // update_current_test_and_report_status(); <-- no need to a middle man, we can just call the reporter here.
     }
 
     reporter_test_summary();

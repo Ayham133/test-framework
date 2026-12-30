@@ -21,6 +21,7 @@ add_library(my_test_framework SHARED
     src/test_internal.c
     src/timer.c
     src/filter.c
+    src/status.c
 )
 
 # Public include directory

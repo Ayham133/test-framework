@@ -1,20 +1,11 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-#include "internal/registry.h"
 #include "internal/test_internal.h"
 #include "internal/reporter.h"
+#include "internal/status.h"
 
-static bool last_test_passed = true;
 
-void reporter_set_last_test(bool status)
-{
-    last_test_passed = status;
-}
-bool reporter_get_last_test_status()
-{
-    return last_test_passed;
-}
 /**
  * @breif       print the starter message of the tests.
  */
@@ -75,10 +66,10 @@ void reporter_test_failed(void)
 void reporter_test_summary(void)
 {
     printf(T_BLU "=============================================\n" T_RESET);
-    printf("Total tests: " "%d\n" T_RESET, register_count());
-    printf("Passed: " T_GRN"%zu\n" T_RESET, registry_passed_tests());
-    printf("Failed: " T_RED"%zu\n" T_RESET, registry_failed_tests());
-    printf("Disabled: " T_YEL "%zu\n" T_RESET, registry_disabled_tests());
+    printf("Total tests: " "%zu\n" T_RESET, status_get()->tests_count);
+    printf("Passed: " T_GRN"%zu\n" T_RESET, status_get()->passed_count);
+    printf("Failed: " T_RED"%zu\n" T_RESET, status_get()->failed_count);
+    printf("Disabled: " T_YEL "%zu\n" T_RESET, status_get()->disabled_count);
     printf(T_BLU "=============================================\n" T_RESET);
 }
 

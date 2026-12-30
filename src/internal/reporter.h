@@ -2,6 +2,7 @@
 #define REPORTER_H
 
 // Regular text
+#include "test_internal.h"
 #define T_BLK "\033[0;30m"
 #define T_RED "\033[0;31m"
 #define T_GRN "\033[0;32m"
@@ -30,10 +31,15 @@ void reporter_end_test(void);
 
 /**
  * @breif       print the running process of the test.
- *
- * @param name      the name of the test.
  */
 void reporter_test_run(void);
+
+/**
+ * @breif Print the running process of the test.
+ *
+ * @param[in] test Pointer to the requested test.
+ */
+void report_running(Test *test);
 
 /**
  * @breif       print the report on the failed test.
