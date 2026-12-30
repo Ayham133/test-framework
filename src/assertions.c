@@ -5,6 +5,7 @@
 
 #include "../include/test_framework/api.h"
 #include "./internal/test_internal.h"
+#include "internal/reporter.h"
 
 
 /**
@@ -25,7 +26,8 @@ void test_expect_true(int condition, const char *str, const char *file, int line
         printf("\tAssertion failed\n");
         printf("\tExpretion: %s\n", str);
         printf("\tFile: %s, at line: %d\n\n", file, line);
-        set_current_test_status_to(false);
+        // set_current_test_status_to(false);
+        reporter_set_last_test(false);
     }
 }
 

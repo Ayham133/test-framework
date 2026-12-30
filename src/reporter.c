@@ -1,9 +1,20 @@
+#include <stdbool.h>
 #include <stdio.h>
 
 #include "internal/registry.h"
 #include "internal/test_internal.h"
 #include "internal/reporter.h"
 
+static bool last_test_passed = true;
+
+void reporter_set_last_test(bool status)
+{
+    last_test_passed = status;
+}
+bool reporter_get_last_test_status()
+{
+    return last_test_passed;
+}
 /**
  * @breif       print the starter message of the tests.
  */

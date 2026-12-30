@@ -14,6 +14,9 @@
 // Reset
 #define T_RESET "\033[0m"
 
+void reporter_set_last_test(bool status);
+
+bool reporter_get_last_test_status();
 
 /**
  * @breif       print the starter message of the tests.
