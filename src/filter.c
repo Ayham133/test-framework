@@ -48,15 +48,16 @@ void filter_suite(const char *suite)
         return;
     }
 
-    Test current;
+    Test *current;
+
     for(int i = 0; i < registry_size(); i++)
     {
         if(!registry_get(i, &current))
             continue;
 
-        if(strcmp(suite_get_name(current.suite), suite) != 0)// isn't the same
+        if(strcmp(suite_get_name(current->suite), suite) != 0)// isn't the same
         {
-            disable(current.name);
+            disable(current->name);
         }
     }
 }
@@ -90,7 +91,7 @@ void filter_suite_group(SuiteGroup *group)
 
     for (size_t j = 0; j < registry_size(); j++)
     {
-        Test current;
+        Test *current;
 
         if (!registry_get(j, &current))
             continue;
@@ -104,7 +105,7 @@ void filter_suite_group(SuiteGroup *group)
             if (suite == NULL)
                 continue;
 
-            if (strcmp(suite_get_name(current.suite),
+            if (strcmp(suite_get_name(current->suite),
                        suite_get_name(suite)) == 0)
             {
                 found = 1;
@@ -113,7 +114,7 @@ void filter_suite_group(SuiteGroup *group)
         }
 
         if (!found)
-            disable(current.name);
+            disable(current->name);
     }
 }
 

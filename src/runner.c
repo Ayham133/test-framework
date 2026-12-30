@@ -22,29 +22,19 @@ bool run_all_tests(void)
     reporter_begin_test();
     status_reset();
 
-    // idk if we can get away with un-intialized pointer so just to be safe.
-    Test *current = malloc(sizeof(Test));
-
-    // Current allocation failed.
-    if(current == NULL)
-        return false;
-
     for(size_t i = 0; i < registry_size(); i++)
     {
+        Test *current;
 
         // if the registry_get function failed.
-        if(!registry_get(i, current))
+        if(!registry_get(i, &current))
             continue;
 
         status_begin_test();
-        // set_current_test_to(current);
-        // reporter_set_last_test(true);
 
         // skip the test if the current test is disabled
         if(current->disabled)
         {
-            // registry_inc_disabled_tests();
-            // update_current_test_and_report_status(); <-- the above line is literally the same as the content of this function.
             status_add_disabled();
             continue;
         }

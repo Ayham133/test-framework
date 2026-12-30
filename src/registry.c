@@ -86,12 +86,12 @@ void registry_inc_disabled_tests(void)
  * @param out_value     a pointer to the address where the tets is needed to be.
  * @return [bool]       return true if the test was found, false if the index was invalide.
  */
-bool registry_get(const size_t index, Test *out_value)
+bool registry_get(const size_t index, Test **out_value)
 {
-    if(index >= Registry.size)
+    if (out_value == NULL || index >= Registry.size)
         return false;
 
-    *out_value = Registry.tests[index];
+    *out_value = &Registry.tests[index];
     return true;
 }
 
