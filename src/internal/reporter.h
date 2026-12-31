@@ -15,10 +15,6 @@
 // Reset
 #define T_RESET "\033[0m"
 
-void reporter_set_last_test(bool status);
-
-bool reporter_get_last_test_status();
-
 /**
  * @breif       print the starter message of the tests.
  */
@@ -46,14 +42,14 @@ void report_running(Test *test);
  *
  * @param test      a pointer to the test.
  */
-void reporter_test_failed(void);
+void reporter_test_failed(Test *test);
 
 /**
  * @breif       print the report on the succeeded test.
  *
  * @param name      the name of the test.
  */
-void reporter_test_succeeded(void);
+void reporter_test_succeeded(Test *test);
 
 void reporter_no_suites_were_found(const char *suite);
 

@@ -40,8 +40,8 @@ bool run_all_tests(void)
         }
 
        
-        // reporter_test_run();
 
+        report_running(current);
         timer_start();
         // run all the assertion, if any of the assertion failed it will update the last_test_passed in the reporter.
         // and print assertion failed.
@@ -52,11 +52,11 @@ bool run_all_tests(void)
         current->passed = status_get()->last_test_passed;
         if(current->passed)
         {
-            // reporter_test_succeeded();
+            reporter_test_succeeded(current);
             status_get()->passed_count += 1;
         }
         else {
-            // reporter_test_failed();
+            reporter_test_failed(current);
             status_get()->failed_count += 1;
         }
     }

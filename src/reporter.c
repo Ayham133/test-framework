@@ -7,6 +7,18 @@
 
 
 /**
+ * @breif Print the running process of the test.
+ *
+ * @param[in] test Pointer to the requested test.
+ */
+void report_running(Test *test)
+{
+    const char *name = test->name;
+    const char *suite = suite_get_name(test->suite);
+    printf("[" T_YEL "RUN" T_RESET  "      ]"  "  %s [%s]\n", name, suite);
+}
+
+/**
  * @breif       print the starter message of the tests.
  */
 void reporter_begin_test(void)
@@ -42,10 +54,10 @@ void reporter_test_run()
  * @breif       print the report on the succeeded test.
  *
  */
-void reporter_test_succeeded()
+void reporter_test_succeeded(Test *test)
 {
-    const char *name = get_current_test_name();
-    const double time_ms = get_current_test_time();
+    const char *name = test->name;
+    const double time_ms = test->time;
     printf("[     " T_GRN  "PASS" T_RESET "]"  "  %s (%.3f ms)\n\n", name, time_ms);
 }
 
@@ -54,9 +66,9 @@ void reporter_test_succeeded()
  *
  * @param test      a pointer to the test.
  */
-void reporter_test_failed(void)
+void reporter_test_failed(Test *test)
 {
-    const char *name = get_current_test_name();
+    const char *name = test->name;
     printf("[     "     T_RED  "FAIL" T_RESET "]"  "  %s\n\n", name);
 }
 
