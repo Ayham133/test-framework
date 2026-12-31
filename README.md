@@ -314,17 +314,16 @@ The user only interacts with the public API exposed by `test.h`.
 Current version:
 
 ```
-v0.7.0
+v0.7.1
 ```
 
 ---
 
 ## Changelog
 
-### v0.7.0
+### v0.7.1
 
-- Removed all the deprecated function in v0.6.0.
-- Refactored the runner, and the reporter without changing the public api.
+- Refactored the suite inside the struct Test into a plain string (char *) rather than the struct wraper 'Suite'.
 
 ---
 
