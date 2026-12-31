@@ -9,7 +9,7 @@
 struct Test
 {
     char *name;
-    Suite *suite;
+    char *suite;
     double time;
     TestFunction function;
     bool passed;

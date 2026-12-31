@@ -1,7 +1,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-#include "internal/test_internal.h"
 #include "internal/reporter.h"
 #include "internal/status.h"
 
@@ -14,7 +13,7 @@
 void report_running(Test *test)
 {
     const char *name = test->name;
-    const char *suite = suite_get_name(test->suite);
+    const char *suite = test->suite;
     printf("[" T_YEL "RUN" T_RESET  "      ]"  "  %s [%s]\n", name, suite);
 }
 
@@ -45,9 +44,9 @@ void reporter_end_test(void)
  */
 void reporter_test_run()
 {
-    const char *name = get_current_test_name();
-    const char *suite = get_current_test_suite();
-    printf("[" T_YEL "RUN" T_RESET  "      ]"  "  %s [%s]\n", name, suite);
+    // const char *name = get_current_test_name();
+    // const char *suite = get_current_test_suite();
+    // printf("[" T_YEL "RUN" T_RESET  "      ]"  "  %s [%s]\n", name, suite);
 }
 
 /**

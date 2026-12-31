@@ -55,7 +55,7 @@ void filter_suite(const char *suite)
         if(!registry_get(i, &current))
             continue;
 
-        if(strcmp(suite_get_name(current->suite), suite) != 0)// isn't the same
+        if(strcmp((current->suite), suite) != 0)// isn't the same
         {
             disable(current->name);
         }
@@ -105,7 +105,7 @@ void filter_suite_group(SuiteGroup *group)
             if (suite == NULL)
                 continue;
 
-            if (strcmp(suite_get_name(current->suite),
+            if (strcmp((current->suite),
                        suite_get_name(suite)) == 0)
             {
                 found = 1;

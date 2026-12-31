@@ -236,7 +236,7 @@ bool registry_contains_suite(const char *suite)
         return false;
     
     for (int i = 0; i < Registry.size; i++) {
-        if(strcmp(suite_get_name(Registry.tests[i].suite), suite) == 0)// is the same
+        if(strcmp(Registry.tests[i].suite, suite) == 0)// is the same
             return true;
     }
 

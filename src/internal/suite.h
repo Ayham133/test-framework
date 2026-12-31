@@ -8,6 +8,8 @@
 
 typedef struct Suite Suite;
 
+typedef struct SuiteGroup SuiteGroup;
+
 /**
  * @brief       initiate suite
  *
@@ -33,7 +35,6 @@ Suite *suite_init(const char *name);
 char *suite_get_name(Suite *suite);
 
 
-typedef struct SuiteGroup SuiteGroup;
 
 /**
  * @brief       check if this suite_group is full or not.
