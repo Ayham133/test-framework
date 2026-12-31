@@ -46,15 +46,6 @@
  *==================== Booleans Assertions ====================
  *
  */
-
-// Deprecated Macro
-#define ASSERT_TRUE(condition)  \
-    test_assert_true((condition), #condition, __FILE__, __LINE__)
-
-// Deprecated Macro
-#define ASSERT_FALSE(condition) \
-    test_assert_false((condition), #condition, __FILE__, __LINE__)
-
 #define EXPECT_TRUE(condition)  \
     test_expect_true((condition), #condition, __FILE__, __LINE__)
 
@@ -68,14 +59,6 @@
  *
  */
 
-// Deprecated Macro
-#define ASSERT_NULL(pointer)    \
-    test_assert_null((pointer), #pointer, __FILE__, __LINE__)
-
-// Deprecated Macro
-#define ASSERT_NOT_NULL(pointer)   \
-    test_assert_not_null((pointer), #pointer, __FILE__, __LINE__)
-
 #define EXPECT_NULL(pointer) \
     test_expect_null((pointer), #pointer, __FILE__, __LINE__)
 
@@ -87,10 +70,6 @@
  *==================== Integer Assertions ====================
  *
  */
-// Deprecated Macro
-#define ASSERT_EQ_INT(val1, val2)  \
-    test_assert_eq_int((val1), #val1, val2, __FILE__, __LINE__)
-
 #define EXPECT_EQ_INT(val1, val2)  \
     test_expect_eq_int((val1), #val1, val2, __FILE__, __LINE__)
 
@@ -114,20 +93,17 @@
  *==================== String Assertions ====================
  *
  */
-// Deprecated Macro
-#define ASSERT_EQ_STR(condition, expected) \
-    test_assert_eq_str((condition), (expected), __FILE__, __LINE__)
-
-// Deprecated Macro
-#define ASSERT_NOT_EQ_STR(condition, expected) \
-    test_assert_not_eq_str((condition), (expected), __FILE__, __LINE__)
-
 #define EXPECT_EQ_STR(condition, expected) \
     test_expect_eq_str((condition), (expected), __FILE__, __LINE__)
 
 #define EXPECT_NE_STR(condition, expected) \
     test_expect_ne_str((condition), (expected), __FILE__, __LINE__)
 
+/*
+ *
+ * ================= API =================
+ *
+ */
 #ifdef __cplusplus
 extern "C"{
 #endif
@@ -149,12 +125,6 @@ extern "C"{
      * @note    This function will edit the status of the current_test variable in src/test_internal.c file.
      */
     void test_expect_eq_int(int val1, const char *val1_str, int val2, const char *file, int line);
-
-    /**
-     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_EQ_INT() / test_expect_eq_int instead.
-     */
-    API_DEPRECATED("use EXPECT_EQ_INT() instead of ASSERT_EQ_INT()")
-    void test_assert_eq_int(int val1, const char *val1_str, int val2, const char *file, int line);
 
     /**
      * @brief       Build test, Expect val1 and val2 to be equal.
@@ -239,12 +209,6 @@ extern "C"{
     void test_expect_eq_str(const char *condition, const char *expected, const char *file, int line);
 
     /**
-     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_EQ_STR() / test_expect_eq_str instead.
-     */
-    API_DEPRECATED("use EXPECT_EQ_STR() instead of ASSERT_EQ_STR()")
-    void test_assert_eq_str(const char *condition, const char *expected, const char *file, int line);
-
-    /**
      * @brief    compare condition with expected and report the resutls.
      *
      * @param condition         the condition to test for.
@@ -259,12 +223,6 @@ extern "C"{
     void test_expect_ne_str(const char *condition, const char *expected, const char *file, int line);
 
     /**
-     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_NE_STR() / test_expect_ne_str instead.
-     */
-    API_DEPRECATED("use EXPECT_NOT_EQ_STR() instead of ASSERT_NE_STR()")
-    void test_assert_not_eq_str(const char *condition, const char *expected, const char *file, int line);
-
-    /**
      * @brief   build the test.
      *
      * @param condition     The condition to be tested.
@@ -275,12 +233,6 @@ extern "C"{
     void test_expect_true(int condition, const char *str, const char *file, int line);
 
     /**
-     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_TRUE() / test_expect_true instead.
-     */
-    API_DEPRECATED("use EXPECT_TRUE() instead of ASSERT_TRUE()")
-    void test_assert_true(int condition, const char *str, const char *file, int line);
-
-    /**
      * @brief   build the test.
      *
      * @param condition     the condition to be tested.
@@ -289,12 +241,6 @@ extern "C"{
      * @param line          the line number.
      */
     void test_expect_false(int condition, const char *str, const char *file, int line);
-
-    /**
-     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_FALSE() instead.
-     */
-    API_DEPRECATED("use EXPECT_FALSE() instead of ASSERT_FALSE()")
-    void test_assert_false(int condition, const char *str, const char *file, int line);
 
     /**
      * @brief   build the test. tests the condition if it is equal to the actual.
@@ -318,12 +264,6 @@ extern "C"{
     void test_expect_null(void *pointer, const char *str, const char *file, int line);
 
     /**
-     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_NULL() / test_expect_null instead.
-     */
-    API_DEPRECATED("use EXPECT_NULL() instead of ASSERT_NULL()")
-    void test_assert_null(void *pointer, const char *str, const char *file, int line);
-
-    /**
      * @brief   assert the test and check if the pointer is NOT null or not.
      *
      * @param pointer     the ginirc pointer to check if it is NOT null or not.
@@ -332,12 +272,6 @@ extern "C"{
      * @param line          the line number.
      */
     void test_expect_not_null(void *pointer, const char *str, const char *file, int line);
-
-    /**
-     * @deprecated Since 0.6.0, will be removed in 0.7.0. Use EXPECT_NOT_NULL() / test_expect_not_null instead.
-     */
-    API_DEPRECATED("use EXPECT_NOT_NULL() instead of ASSERT_NOT_NULL()")
-    void test_assert_not_null(void *pointer, const char *str, const char *file, int line);
 
     /**
      * @brief       register tests to the test registery.

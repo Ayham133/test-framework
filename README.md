@@ -36,6 +36,7 @@ The goal of this project is to provide a simple, easy-to-use testing framework w
 │   │    ├── runner.h
 │   │    ├── test_internal.h
 │   │    ├── suite.h
+│   │    ├── status.h
 │   │    └── timer.h
 │   ├── assertions.c
 │   ├── registry.c
@@ -43,6 +44,7 @@ The goal of this project is to provide a simple, easy-to-use testing framework w
 │   ├── runner.c
 │   ├── timer.c
 │   ├── suite.c
+│   ├── status.c
 │   ├── filter.c
 │   └── test_internal.c
 ├── example/
@@ -245,28 +247,7 @@ Currently implemented:
 
 ## Deprecations
 
-The following are deprecated since v0.6.0 and will be removed in v0.7.0:
-
-| Deprecated | Use instead |
-| --- | --- |
-| `ASSERT_TRUE(expression)` | `EXPECT_TRUE(expression)` |
-| `ASSERT_FALSE(expression)` | `EXPECT_FALSE(expression)` |
-| `ASSERT_NULL(expression)` | `EXPECT_NULL(expression)` |
-| `ASSERT_NOT_NULL(expression)` | `EXPECT_NOT_NULL(expression)` |
-| `ASSERT_EQ_INT(a, b)` | `EXPECT_EQ_INT(a, b)` |
-| `ASSERT_EQ_STR(a, b)` | `EXPECT_EQ_STR(a, b)` |
-| `ASSERT_NOT_EQ_STR(a, b)` | `EXPECT_NE_STR(a, b)` |
-| `test_assert_true()` | `test_expect_true()` |
-| `test_assert_false()` | `test_expect_false()` |
-| `test_assert_eq_str()` | `test_expect_eq_str()` |
-| `test_assert_not_eq_str()` | `test_expect_not_eq_str()` |
-| `test_assert_null()` | `test_expect_null()` |
-| `test_assert_not_null()` | `test_expect_not_null()` |
-| `test_assert_eq_int()` | `test_expect_eq_int()` |
-
-The old names still work and behave as before, but supported compilers and editors show a deprecation warning.
-
-To disable deprecation warnings, define the following macro **before** including the header file:
+There is no deprecation currently, however to disable deprecation warnings, define the following macro **before** including the header file:
 
 ```c
 
@@ -333,24 +314,17 @@ The user only interacts with the public API exposed by `test.h`.
 Current version:
 
 ```
-v0.6.0
+v0.7.0
 ```
 
 ---
 
 ## Changelog
 
-### v0.6.0
+### v0.7.0
 
-- Added `EXPECT_TRUE` and `EXPECT_FALSE`.
-- Added `EXPECT_NULL` and `EXPECT_NOT_NULL`.
-- Added `EXPECT_EQ_INT32`, `EXPECT_EQ_INT64`, and `EXPECT_EQ_INT`.
-- Added `EXPECT_NE_INT32`, `EXPECT_NE_INT64`, and `EXPECT_NE_INT`.
-- Added `EXPECT_EQ_STR` and `EXPECT_NE_STR`.
-- Deprecated `ASSERT_TRUE` and `ASSERT_FALSE`.
-- Deprecated `ASSERT_NULL` and `ASSERT_NOT_NULL`.
-- Deprecated `ASSERT_EQ_STR` and `ASSERT_NOT_EQ_STR`.
-- Deprecated `ASSERT_EQ_INT`
+- Removed all the deprecated function in v0.6.0.
+- Refactored the runner, and the reporter without changing the public api.
 
 ---
 
